@@ -1,0 +1,28 @@
+name: kancha0
+description: "A new Flutter project."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.13.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  sqflite: ^2.3.0
+  path: ^1.8.3
+  path_provider: ^2.1.1
+  crypto: ^3.0.3 # <-- AÑADIDO PARA EL HASH DE CONTRASEÑAS
+  image_picker: ^1.0.4
+  google_generative_ai: ^0.4.7
+  geolocator: ^14.2.0
+  geocoding: ^5.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_launcher_icons: ^0.14.0
+  sqflite_common_ffi: ^2.4.8
+
+flutter:
+  uses-material-design: true
