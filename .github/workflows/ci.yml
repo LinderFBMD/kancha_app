@@ -1,0 +1,54 @@
+name: Pruebas y APK (CI)
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    name: Analizar y Testear
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Instalar Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+          
+      - name: Instalar dependencias
+        run: flutter pub get
+        
+      - name: Analizar código
+        run: flutter analyze
+        
+      - name: Correr los Tests
+        run: flutter test
+
+  build:
+    name: Compilar APK de Prueba
+    needs: test # Esto significa que solo compila si los tests pasan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Instalar Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+          
+      - name: Instalar dependencias
+        run: flutter pub get
+        
+      - name: Compilar APK (Debug)
+        run: flutter build apk --debug
+        
+      - name: Guardar el APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: mi-apk-de-prueba
+          path: build/app/outputs/flutter-apk/app-debug.apk
